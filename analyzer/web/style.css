@@ -1,0 +1,145 @@
+:root {
+  color-scheme: light;
+  --ink: #111111;
+  --paper: #ffffff;
+  --ground: #f3f1ea;
+  --muted: #5c5a55;
+  --red: #c8102e;
+  --blue: #003da5;
+  --px: 4px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 40px 16px 24px;
+  background: var(--ground);
+  color: var(--ink);
+  font: 15px/1.6 "Galmuri14", "Galmuri11", monospace;
+  -webkit-font-smoothing: none;
+  image-rendering: pixelated;
+  word-break: keep-all;
+}
+
+button, input { font: inherit; color: inherit; border: 0; border-radius: 0; background: none; }
+button { cursor: pointer; }
+:focus-visible { outline: var(--px) solid var(--blue); outline-offset: var(--px); }
+
+/* 모서리가 한 칸 빠진 픽셀 테두리 */
+.pixel {
+  background: var(--paper);
+  box-shadow:
+    0 calc(-1 * var(--px)) 0 0 var(--ink), 0 var(--px) 0 0 var(--ink),
+    calc(-1 * var(--px)) 0 0 0 var(--ink), var(--px) 0 0 0 var(--ink);
+}
+
+header .brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+h1 { font-size: 30px; font-weight: 400; line-height: 1; }
+
+main { width: min(880px, 100%); display: flex; flex-direction: column; gap: 24px; padding: 0 var(--px); }
+
+.search { display: flex; }
+.search:focus-within { --ink: var(--blue); }
+.search input { flex: 1; min-width: 0; padding: 12px 16px; font-size: 30px; color: #111111; }
+.search input:focus-visible { outline: none; }
+.search input::placeholder { color: #a9a69e; }
+.search button { width: 64px; display: grid; place-items: center; background: #111111; color: #ffffff; }
+.search button:hover { background: var(--red); }
+
+.examples { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.examples button { padding: 4px 12px; background: var(--paper); border-bottom: var(--px) solid #c9c5ba; }
+.examples button:hover { border-bottom-color: var(--red); }
+.examples button:active { transform: translateY(2px); }
+
+.status { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.bar { width: min(320px, 90%); height: 16px; }
+.bar i { display: block; width: 0; height: 100%; background: var(--blue); }
+
+#result { display: flex; flex-direction: column; gap: 20px; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 12px; }
+.tabs button { padding: 6px 14px; background: var(--paper); border-bottom: var(--px) solid #c9c5ba; }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); border-bottom-color: var(--ink); }
+
+.card { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+h2 { font-size: 45px; font-weight: 400; line-height: 1.2; overflow-wrap: anywhere; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge { padding: 2px 10px; border: var(--px) solid var(--ink); }
+.badge.main { background: var(--ink); color: var(--paper); }
+.badge.guessed { border-style: dashed; }
+.bracket { color: var(--muted); overflow-wrap: anywhere; }
+
+/* ── 형태소 나무 ── */
+.tree-scroll { overflow-x: auto; padding: 8px 0; }
+.tree, .tree ul { list-style: none; display: flex; justify-content: center; }
+.tree { width: max-content; min-width: 100%; }
+.tree li { display: flex; flex-direction: column; align-items: center; position: relative; padding: 0 6px; }
+.tree ul { position: relative; padding-top: 24px; }
+.tree ul > li { padding-top: 24px; }
+
+/* 부모에서 내려오는 줄, 형제를 잇는 가로줄, 자식으로 내려가는 줄 */
+.tree ul::before,
+.tree ul > li::after,
+.tree ul > li::before { content: ""; position: absolute; top: 0; background: var(--ink); }
+.tree ul::before, .tree ul > li::after { left: calc(50% - 2px); width: var(--px); height: 24px; }
+.tree ul > li::before { left: 0; right: 0; height: var(--px); }
+.tree ul > li:first-child::before { left: calc(50% - 2px); }
+.tree ul > li:last-child::before { right: calc(50% - 2px); }
+
+.node {
+  --c: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;  /* 글자에 맞춰 늘어난다 */
+  min-width: 76px;
+  max-width: 272px;    /* 30px 글자 여덟 자 */
+  padding: 8px 10px;
+  background: var(--paper);
+  border: var(--px) solid var(--c);
+  clip-path: polygon(
+    var(--px) 0, calc(100% - var(--px)) 0, calc(100% - var(--px)) var(--px), 100% var(--px),
+    100% calc(100% - var(--px)), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - var(--px)) 100%,
+    var(--px) 100%, var(--px) calc(100% - var(--px)), 0 calc(100% - var(--px)), 0 var(--px), var(--px) var(--px));
+}
+.node:hover { background: #f3f1ea; }
+.node[aria-pressed="true"] { background: #ffef99; }
+.node.guessed { border-style: dashed; }
+.node.root, .node.stem, .node.word { --c: var(--blue); }
+.node.prefix, .node.suffix { --c: var(--red); }
+.node.ending, .node.sai, .node.unknown { --c: #7a776f; }
+.node b { max-width: 100%; font-size: 30px; font-weight: 400; line-height: 1.3; color: var(--c); text-align: center; overflow-wrap: anywhere; }
+.node.long b { font-size: 15px; }
+.node span { font: 12px/1.5 "Galmuri11", monospace; text-align: center; }
+.node small { font: 12px/1.5 "Galmuri11", monospace; color: var(--muted); text-align: center; }
+
+.note { min-height: 24px; text-align: center; color: var(--muted); }
+
+.meaning { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; padding-top: 16px; border-top: var(--px) dotted #c9c5ba; }
+.meaning:empty { display: none; }
+.meaning dt { color: var(--muted); }
+
+footer { margin-top: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; font: 12px "Galmuri11", monospace; color: var(--muted); }
+.key { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 12px; height: 12px; }
+.swatch.root { background: var(--blue); }
+.swatch.affix { background: var(--red); }
+.swatch.guessed { border: 3px dashed var(--ink); }
+
+@media (max-width: 560px) {
+  body { padding-top: 24px; gap: 24px; }
+  .card { padding: 16px; }
+  .search input { font-size: 15px; }
+  .search button { width: 56px; }
+  h2 { font-size: 30px; }
+  .node { min-width: 56px; max-width: 148px; padding: 6px; }
+  .node b { font-size: 15px; }
+  .tree li { padding-left: 3px; padding-right: 3px; }
+}

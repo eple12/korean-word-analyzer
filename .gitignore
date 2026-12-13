@@ -1,0 +1,9 @@
+# 원본 사전과 만든 DB
+*.zip
+*.db
+*.tmp
+__pycache__/
+# 개인 작업 파일
+.claude/
+JSON_*
+국립국어원_*

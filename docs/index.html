@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>낱말 분석기</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.0/dist/galmuri.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a href="./" class="brand">
+      <img src="logo.svg" alt="" width="48" height="48">
+      <h1>낱말 분석기</h1>
+    </a>
+  </header>
+
+  <main>
+    <form id="search" class="search pixel" autocomplete="off">
+      <input id="word" name="word" type="text" maxlength="30" aria-label="단어" placeholder="해품이꽃" autofocus>
+      <button type="submit" aria-label="분석">
+        <svg viewBox="0 0 10 10" width="30" height="30" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
+          <path d="M2 0h4v1h1v1h1v4H7v1H6v1H2V7H1V6H0V2h1V1h1zM2 2v4h4V2z" fill-rule="evenodd"/>
+          <path d="M6 7h1V6h1v1h1v1h1v2H8V9H7V8H6z"/>
+        </svg>
+      </button>
+    </form>
+
+    <nav id="examples" class="examples" aria-label="예시">
+      <button type="button">해품이꽃</button>
+      <button type="button">해돋이</button>
+      <button type="button">젖먹이</button>
+      <button type="button">늦더위</button>
+    </nav>
+
+    <div id="status" class="status" hidden>
+      <span id="status-text"></span>
+      <div class="bar pixel"><i id="status-bar"></i></div>
+    </div>
+
+    <section id="result" aria-live="polite" hidden>
+      <div id="tabs" class="tabs" role="tablist"></div>
+      <article id="card" class="card pixel">
+        <div class="summary">
+          <h2 id="title"></h2>
+          <div id="badges" class="badges"></div>
+        </div>
+        <p id="bracket" class="bracket"></p>
+        <div id="scroll" class="tree-scroll"><ul id="tree" class="tree"></ul></div>
+        <p id="note" class="note"></p>
+        <dl id="meaning" class="meaning"></dl>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <span class="key"><i class="swatch root"></i>어근</span>
+    <span class="key"><i class="swatch affix"></i>접사</span>
+    <span class="key"><i class="swatch guessed"></i>추정</span>
+    <span>표준국어대사전 CC BY-SA 2.0 KR</span>
+  </footer>
+
+  <script src="backend.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
