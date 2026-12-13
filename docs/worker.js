@@ -1,7 +1,8 @@
 // analyze.py 를 Pyodide(브라우저용 Python)로 그대로 실행한다
 import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs";
 
-const VERSION = "b1c2d7a5394d";
+const DB_VERSION = "79ac195aa4b0";
+const CODE_VERSION = "6d97f7a1689c";
 const DB_BYTES = 35589509;
 const report = (text, ratio) => postMessage({ type: "progress", text, ratio });
 
@@ -24,7 +25,7 @@ async function download(url) {
 
 // 한 번 받은 사전은 브라우저 저장소에 두고 다시 쓴다
 async function database() {
-  const url = new URL(`stdict.db.gz?v=${VERSION}`, self.location).href;
+  const url = new URL(`stdict.db.gz?v=${DB_VERSION}`, self.location).href;
   let cache = null;
   try { cache = await caches.open("stdict"); } catch { /* 저장소를 못 쓰는 환경 */ }
   let blob = await (await cache?.match(url))?.blob();
@@ -43,7 +44,7 @@ async function database() {
 }
 
 async function source(name) {
-  const response = await fetch(`py/${name}?v=${VERSION}`);
+  const response = await fetch(`py/${name}?v=${CODE_VERSION}`);
   if (!response.ok) throw new Error(`${name}: ${response.status}`);
   return response.text();
 }
