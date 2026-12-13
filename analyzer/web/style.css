@@ -119,6 +119,7 @@ h2 { font-size: 45px; font-weight: 400; line-height: 1.2; overflow-wrap: anywher
 .node.long b { font-size: 15px; }
 .node span { font: 12px/1.5 "Galmuri11", monospace; text-align: center; }
 .node small { font: 12px/1.5 "Galmuri11", monospace; color: var(--muted); text-align: center; }
+.node em { margin-top: 4px; padding: 0 6px; background: #ece9df; font: normal 12px/1.6 "Galmuri11", monospace; white-space: nowrap; }
 
 .note { min-height: 24px; text-align: center; color: var(--muted); }
 

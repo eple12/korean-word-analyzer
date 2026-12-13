@@ -1,7 +1,7 @@
 // analyze.py 를 Pyodide(브라우저용 Python)로 그대로 실행한다
 import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs";
 
-const VERSION = "73d0a5510695";
+const VERSION = "b1c2d7a5394d";
 const DB_BYTES = 35589509;
 const report = (text, ratio) => postMessage({ type: "progress", text, ratio });
 

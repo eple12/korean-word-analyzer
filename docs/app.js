@@ -8,6 +8,13 @@ function element(tag, text, className) {
   return node;
 }
 
+// sure: "사전"(붙임표 그대로), 추정 퍼센트, 또는 null
+function sureText(sure, guess) {
+  if (sure === "사전") return "사전 100%";
+  if (sure) return `추정 ${sure}%`;
+  return guess ? "추정" : "";
+}
+
 function branch(data) {
   const item = element("li");
   const box = element("button", "", `node ${data.type}${data.guess ? " guessed" : ""}`);
@@ -17,6 +24,7 @@ function branch(data) {
   box.append(element("b", data.form), element("span", data.verdict));
   const small = data.detail || data.pos;
   if (small) box.append(element("small", small));
+  if (data.sure) box.append(element("em", sureText(data.sure)));
   box.addEventListener("click", () => {
     const pressed = box.getAttribute("aria-pressed") === "true";
     document.querySelectorAll(".node").forEach((n) => n.setAttribute("aria-pressed", "false"));
@@ -37,7 +45,8 @@ function show(word, candidate) {
   const badges = $("badges");
   badges.replaceChildren(element("span", candidate.verdict, "badge main"));
   if (candidate.detail) badges.append(element("span", candidate.detail, "badge"));
-  if (candidate.guess) badges.append(element("span", "추정", "badge guessed"));
+  const sure = sureText(candidate.sure, candidate.guess);
+  if (sure) badges.append(element("span", sure, candidate.sure === "사전" ? "badge" : "badge guessed"));
 
   $("bracket").textContent = candidate.tree ? candidate.bracket : "";
   $("tree").replaceChildren(...(candidate.tree ? [branch(candidate.tree)] : []));

@@ -11,6 +11,9 @@
 
 - 표제어는 사전의 붙임표(직접 구성 성분)를 그대로 따릅니다.
 - 붙임표가 말해 주지 않는 안쪽 구조와 사전에 없는 말은 규칙과 유추로 추정하고 점선으로 표시합니다.
+- `사전 100%`는 붙임표대로 나눈 곳, `추정 N%`는 처음 나눈 자리가 맞을 확률입니다. 사전 단어 3만 개를
+  모르는 척하고 맞혀 잰 값이라, 지어낸 말에서는 실제보다 높을 수 있습니다. 합성, 파생 판정의 정확도는 아닙니다.
+  두 글자처럼 나눌 자리가 하나뿐인 곳에는 숫자를 붙이지 않습니다.
 - 통사적, 비통사적 구분은 사전에 없는 정보로, 학교 문법 기준의 자동 판정입니다.
 - 시제품이므로 틀릴 수 있습니다. 한계는 [analyzer/README.md](analyzer/README.md)에 있습니다.
 
@@ -24,6 +27,7 @@ Python 3.12 이상이 필요합니다. `docs/stdict.db.gz`의 압축을 풀어 `
 python analyzer/web.py                # 로컬 웹 화면
 python analyzer/analyze.py 해품이꽃   # 터미널
 python analyzer/test_analyze.py       # 검사
+python analyzer/calibrate.py          # 퍼센트 가중치 다시 맞추기
 python analyzer/build_site.py         # docs/ 다시 만들기
 ```
 
